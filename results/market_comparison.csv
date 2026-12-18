@@ -1,0 +1,4 @@
+market,customers,repeat_30,repeat_60,repeat_90,rate_30_pct,rate_60_pct,rate_90_pct
+Non-UK,338,56,113,149,16.57,33.43,44.08
+UK,3195,538,957,1233,16.84,29.95,38.59
+Unknown,4,0,0,0,0.0,0.0,0.0
