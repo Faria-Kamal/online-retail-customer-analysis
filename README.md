@@ -10,6 +10,12 @@ How much repeat buying would a retailer miss by looking only at the first 30 day
 
 [Read the full case study](REPORT.md) · [Download the PDF](Online_Retail_II_Case_Study.pdf) · [View the underlying results](results/)
 
+## Follow-up: can a first purchase predict who comes back?
+
+A time-ordered benchmark tested whether first-day basket information can rank customers by their chance of repeating within 90 days. It adds a modest amount of signal, not a reliable individual prediction: on the later test cohorts, ROC AUC was **0.625**, accuracy was **56.9%** versus **55.6%** for always predicting "no repeat", and the top 10% of scores contained **56.9%** repeaters versus a **44.4%** base rate (lift **1.28x**). The clearest pattern is a spend gradient: test-period repeat rates rose from **33.8%** in the lowest first-day spend quintile to **52.9%** in the highest.
+
+[Read the prediction note](RETURN_PREDICTION.md) - [Summary JSON](results/return_prediction_summary.json) - [Spend quintiles](results/spend_quintiles.csv) - [Test risk deciles](results/return_risk_deciles.csv)
+
 ## Reproduce the analysis
 
 Download the original Excel workbook from [UCI Online Retail II](https://doi.org/10.24432/C5CG6D). The workbook is not stored in this repository.
@@ -22,8 +28,9 @@ Download the original Excel workbook from [UCI Online Retail II](https://doi.org
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python analysis/repeat_purchase.py path/to/online_retail_II.xlsx
+python analysis/return_prediction.py path/to/online_retail_II.xlsx
 ```
 
-The script writes aggregate tables to `results/` and charts to `figures/`. No customer-level data is exported by the analysis script.
+The scripts write aggregate tables to `results/` and charts to `figures/`. No customer-level data is exported by the analysis scripts.
 
 **Data:** Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. [DOI: 10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D) (CC BY 4.0).

@@ -53,6 +53,8 @@ Track 90-day repeat buying as the main measure and use 30 days as an early signa
 - Positive purchase lines exclude returns and cancellations but do not measure net sales, profitability or whether an order was later returned.
 - The data represents one retailer in 2009–2011 and does not establish what shoppers do today.
 
+**Follow-up:** [Can a first purchase predict who comes back?](RETURN_PREDICTION.md) adds a time-ordered prediction benchmark. First-day information gave a small lift over the base rate, not a reliable individual prediction.
+
 ## Reproduce it
 
 - [Original data audit](notebooks/01_data_quality_audit.ipynb) and [repeat-purchase notebook](notebooks/02_repeat_purchase.ipynb)

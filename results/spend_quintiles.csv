@@ -1,0 +1,6 @@
+quintile,spend_min,spend_max,all_customers,all_repeat_rate_pct,train_customers,train_repeat_rate_pct,test_customers,test_repeat_rate_pct
+Q1 lowest,1.55,147.45,719,28.1,565,26.5,154,33.8
+Q2,147.55,231.79,696,33.3,565,32.0,131,38.9
+Q3,231.93,333.49,723,40.4,565,38.6,158,46.8
+Q4,333.74,526.96,698,44.7,565,43.4,133,50.4
+Q5 highest,527.94,39916.5,701,49.1,565,48.1,136,52.9

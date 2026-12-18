@@ -1,0 +1,194 @@
+{
+  "data": {
+    "workbook": "online_retail_II.xlsx",
+    "raw_rows": 1067371,
+    "positive_purchase_lines": 779425,
+    "eligible_customers": 3537,
+    "first_day_min": "2010-03-01",
+    "first_day_max": "2011-08-31",
+    "first_30d_repeat_pct": 16.79,
+    "repeat_90d_count": 1382,
+    "repeat_90d_pct": 39.07
+  },
+  "split": {
+    "method": "time-ordered by first observed purchase day; no shuffling",
+    "train_end": "2011-02-28",
+    "train": {
+      "customers": 2825,
+      "first_day_min": "2010-03-01",
+      "first_day_max": "2011-02-28",
+      "repeat_rate_pct": 37.7
+    },
+    "test": {
+      "customers": 712,
+      "first_day_min": "2011-03-01",
+      "first_day_max": "2011-08-31",
+      "repeat_rate_pct": 44.4
+    }
+  },
+  "features": [
+    "log_spend",
+    "log_products",
+    "log_avg_price",
+    "is_uk",
+    "is_non_uk",
+    "month_sin",
+    "month_cos"
+  ],
+  "model": "LogisticRegression (standardised, C=1.0)",
+  "standardised_coefficients": {
+    "log_spend": 0.227,
+    "log_products": 0.121,
+    "log_avg_price": -0.067,
+    "is_uk": 0.422,
+    "is_non_uk": 0.417,
+    "month_sin": -0.055,
+    "month_cos": -0.128
+  },
+  "holdout_90d": {
+    "customers": 712,
+    "repeaters": 316,
+    "base_rate_pct": 44.4,
+    "auc": 0.625,
+    "auc_95ci": [
+      0.583,
+      0.665
+    ],
+    "accuracy_pct": 56.9,
+    "majority_baseline_accuracy_pct": 55.6,
+    "log_loss": 0.672,
+    "brier_score": 0.24,
+    "top_decile": {
+      "customers": 72,
+      "repeaters": 41,
+      "precision_pct": 56.9,
+      "precision_wilson_95ci_pct": [
+        45.4,
+        67.7
+      ],
+      "recall_pct": 13.0,
+      "excess_repeaters_vs_random": 9.0,
+      "lift": 1.28,
+      "base_rate_pct": 44.4
+    },
+    "accuracy_gain_vs_majority_pp": 1.3
+  },
+  "subgroup_no_repeat_in_30d": {
+    "customers": 583,
+    "repeaters": 187,
+    "base_rate_pct": 32.1,
+    "auc": 0.611,
+    "auc_95ci": [
+      0.565,
+      0.658
+    ],
+    "accuracy_pct": 67.6,
+    "majority_baseline_accuracy_pct": 67.9,
+    "log_loss": 0.618,
+    "brier_score": 0.214,
+    "top_decile": {
+      "customers": 59,
+      "repeaters": 23,
+      "precision_pct": 39.0,
+      "precision_wilson_95ci_pct": [
+        27.6,
+        51.7
+      ],
+      "recall_pct": 12.3,
+      "excess_repeaters_vs_random": 4.1,
+      "lift": 1.22,
+      "base_rate_pct": 32.1
+    },
+    "accuracy_gain_vs_majority_pp": -0.3,
+    "description": "Customers with no repeat purchase in days 1-30; target is a purchase in days 31-90.",
+    "all_customers": 2943,
+    "all_later_returners": 788,
+    "all_later_return_rate_pct": 26.8
+  },
+  "robustness_flexible_model_90d": {
+    "model": "HistGradientBoostingClassifier",
+    "auc": 0.601,
+    "customers": 72,
+    "repeaters": 42,
+    "precision_pct": 58.3,
+    "precision_wilson_95ci_pct": [
+      46.8,
+      69.0
+    ],
+    "recall_pct": 13.3,
+    "excess_repeaters_vs_random": 10.0,
+    "lift": 1.31
+  },
+  "spend_quintiles": {
+    "note": "Quintile cut-points learned on training cohorts only and applied to test cohorts.",
+    "train_internal_edges": {
+      "p20": 147.53,
+      "p40": 231.87,
+      "p60": 333.59,
+      "p80": 527.16
+    },
+    "rows": [
+      {
+        "quintile": "Q1 lowest",
+        "spend_min": 1.55,
+        "spend_max": 147.45,
+        "all_customers": 719,
+        "all_repeat_rate_pct": 28.1,
+        "train_customers": 565,
+        "train_repeat_rate_pct": 26.5,
+        "test_customers": 154,
+        "test_repeat_rate_pct": 33.8
+      },
+      {
+        "quintile": "Q2",
+        "spend_min": 147.55,
+        "spend_max": 231.79,
+        "all_customers": 696,
+        "all_repeat_rate_pct": 33.3,
+        "train_customers": 565,
+        "train_repeat_rate_pct": 32.0,
+        "test_customers": 131,
+        "test_repeat_rate_pct": 38.9
+      },
+      {
+        "quintile": "Q3",
+        "spend_min": 231.93,
+        "spend_max": 333.49,
+        "all_customers": 723,
+        "all_repeat_rate_pct": 40.4,
+        "train_customers": 565,
+        "train_repeat_rate_pct": 38.6,
+        "test_customers": 158,
+        "test_repeat_rate_pct": 46.8
+      },
+      {
+        "quintile": "Q4",
+        "spend_min": 333.74,
+        "spend_max": 526.96,
+        "all_customers": 698,
+        "all_repeat_rate_pct": 44.7,
+        "train_customers": 565,
+        "train_repeat_rate_pct": 43.4,
+        "test_customers": 133,
+        "test_repeat_rate_pct": 50.4
+      },
+      {
+        "quintile": "Q5 highest",
+        "spend_min": 527.94,
+        "spend_max": 39916.5,
+        "all_customers": 701,
+        "all_repeat_rate_pct": 49.1,
+        "train_customers": 565,
+        "train_repeat_rate_pct": 48.1,
+        "test_customers": 136,
+        "test_repeat_rate_pct": 52.9
+      }
+    ]
+  },
+  "notes": [
+    "Features use only purchase lines on each customer's first observed purchase day.",
+    "The target uses a later purchase on days 1-90 after that day; same-day invoices do not count.",
+    "The top decile is the 10% of test customers with the highest predicted probability.",
+    "Bootstrap 95% CI for AUC uses 2,000 paired resamples of the test set; seed 20261218."
+  ]
+}
