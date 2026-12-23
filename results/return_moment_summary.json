@@ -1,0 +1,259 @@
+{
+  "data": {
+    "workbook": "online_retail_II.xlsx",
+    "raw_rows": 1067371,
+    "positive_purchase_lines": 779425,
+    "eligible_customers": 3537,
+    "first_day_min": "2010-03-01",
+    "first_day_max": "2011-08-31",
+    "headline_repeat_90d_pct": 39.07
+  },
+  "return_or_cancel_audit": {
+    "raw_rows": 1067371,
+    "raw_return_or_cancel_rows": 22951,
+    "raw_return_rows_missing_customer_id": 4207,
+    "raw_return_rows_without_date": 0,
+    "duplicate_return_rows": 454,
+    "raw_cancel_invoice_rows": 19494,
+    "raw_negative_quantity_rows": 22950,
+    "raw_cancel_and_negative_rows": 19493,
+    "raw_non_customer_negative_only_rows": 3457,
+    "raw_non_product_code_return_rows": 1210,
+    "eligible_return_lines_all_dates": 6139,
+    "eligible_return_lines_in_window": 2265,
+    "eligible_customers_with_return_in_window": 780
+  },
+  "primary_definition": "Product-code return/cancellation records 1-90 days after the first observed qualifying purchase: deduplicated raw rows with a Customer ID, linked to an eligible customer, Invoice starting with C or Quantity < 0, StockCode containing a digit and not C2/C3 carriage.",
+  "return_moment": {
+    "all_eligible": {
+      "customers": 3537,
+      "repeaters_within_90d": 1382,
+      "repeat_rate_90d_pct": 39.1
+    },
+    "any_return_or_cancel_1_to_90d": {
+      "customers": 780,
+      "repeaters_within_90d": 503,
+      "repeat_rate_90d_pct": 64.5,
+      "share_of_eligible_pct": 22.1,
+      "return_lines_in_window": 2265,
+      "median_days_to_first_return": 14.0
+    },
+    "no_return_or_cancel_1_to_90d": {
+      "customers": 2757,
+      "repeaters_within_90d": 879,
+      "repeat_rate_90d_pct": 31.9
+    },
+    "return_before_second_purchase": {
+      "customers": 490,
+      "repeaters_within_90d": 213,
+      "repeat_rate_90d_pct": 43.5,
+      "share_of_eligible_pct": 13.9,
+      "share_of_any_returners_pct": 62.8,
+      "median_days_to_first_return": 8.0,
+      "later_purchase_after_return_within_90d": 213,
+      "later_purchase_after_return_pct": 43.5
+    },
+    "not_return_before_second_purchase": {
+      "customers": 3047,
+      "repeaters_within_90d": 1169,
+      "repeat_rate_90d_pct": 38.4
+    },
+    "return_only_after_second_purchase": {
+      "customers": 290,
+      "repeaters_within_90d": 290,
+      "repeat_rate_90d_pct": 100.0
+    },
+    "difference_in_repeat_rate_pp": 5.1,
+    "difference_in_repeat_rate_95ci_pp": [
+      0.4,
+      9.8
+    ],
+    "timing_note": "Any return by day 90 is not a clean return-moment comparison: a return can occur after the repeat purchase. The before-second-purchase cut is a descriptive association, not a causal effect."
+  },
+  "sensitivity_definitions": {
+    "include_day_0_product_codes": {
+      "any_return_in_window": {
+        "customers": 826,
+        "repeaters_within_90d": 516,
+        "repeat_rate_90d_pct": 62.5
+      },
+      "return_before_second": {
+        "customers": 540,
+        "repeaters_within_90d": 230,
+        "repeat_rate_90d_pct": 42.6
+      },
+      "not_return_before_second": {
+        "customers": 2997,
+        "repeaters_within_90d": 1152,
+        "repeat_rate_90d_pct": 38.4
+      },
+      "return_after_second_purchase": {
+        "customers": 286,
+        "repeaters_within_90d": 286,
+        "repeat_rate_90d_pct": 100.0
+      },
+      "median_days_to_first_return_before_second": 7.0,
+      "repeat_rate_gap_pp": 4.2,
+      "return_lines_in_window": 2429,
+      "return_lines_all_dates": 6139
+    },
+    "days_1_90_all_return_lines": {
+      "any_return_in_window": {
+        "customers": 802,
+        "repeaters_within_90d": 516,
+        "repeat_rate_90d_pct": 64.3
+      },
+      "return_before_second": {
+        "customers": 502,
+        "repeaters_within_90d": 216,
+        "repeat_rate_90d_pct": 43.0
+      },
+      "not_return_before_second": {
+        "customers": 3035,
+        "repeaters_within_90d": 1166,
+        "repeat_rate_90d_pct": 38.4
+      },
+      "return_after_second_purchase": {
+        "customers": 300,
+        "repeaters_within_90d": 300,
+        "repeat_rate_90d_pct": 100.0
+      },
+      "median_days_to_first_return_before_second": 8.0,
+      "repeat_rate_gap_pp": 4.6,
+      "return_lines_in_window": 2346,
+      "return_lines_all_dates": 6397
+    },
+    "include_day_0_all_return_lines": {
+      "any_return_in_window": {
+        "customers": 866,
+        "repeaters_within_90d": 533,
+        "repeat_rate_90d_pct": 61.5
+      },
+      "return_before_second": {
+        "customers": 573,
+        "repeaters_within_90d": 240,
+        "repeat_rate_90d_pct": 41.9
+      },
+      "not_return_before_second": {
+        "customers": 2964,
+        "repeaters_within_90d": 1142,
+        "repeat_rate_90d_pct": 38.5
+      },
+      "return_after_second_purchase": {
+        "customers": 293,
+        "repeaters_within_90d": 293,
+        "repeat_rate_90d_pct": 100.0
+      },
+      "median_days_to_first_return_before_second": 7.0,
+      "repeat_rate_gap_pp": 3.4,
+      "return_lines_in_window": 2563,
+      "return_lines_all_dates": 6397
+    }
+  },
+  "pilot_planning": {
+    "baseline_repeat_rate_pct": 43.5,
+    "historical_return_before_second_pool": 490,
+    "share_of_eligible_customers_pct": 13.9,
+    "balanced_per_arm_in_historical_pool": 245,
+    "power_assumptions": "two-sided alpha 0.05, 80% power, balanced arms, no clustering",
+    "minimum_detectable_lift_pp_with_historical_pool": 12.6,
+    "total_returners_needed_for_5pp_lift": 3118,
+    "historical_pool_multiple_needed_for_5pp": 6.4,
+    "first_time_buyers_to_screen_for_5pp_at_observed_rate": 22507,
+    "power_by_lift": [
+      {
+        "lift_pp": 5.0,
+        "customers_per_arm": 1559,
+        "total_returners_needed": 3118,
+        "available_returners_total": 490,
+        "available_returners_per_arm": 245,
+        "fits_historical_pool": false,
+        "multiple_of_historical_pool": 6.4,
+        "first_time_buyers_to_screen_at_observed_rate": 22507
+      },
+      {
+        "lift_pp": 8.0,
+        "customers_per_arm": 611,
+        "total_returners_needed": 1222,
+        "available_returners_total": 490,
+        "available_returners_per_arm": 245,
+        "fits_historical_pool": false,
+        "multiple_of_historical_pool": 2.5,
+        "first_time_buyers_to_screen_at_observed_rate": 8821
+      },
+      {
+        "lift_pp": 10.0,
+        "customers_per_arm": 391,
+        "total_returners_needed": 782,
+        "available_returners_total": 490,
+        "available_returners_per_arm": 245,
+        "fits_historical_pool": false,
+        "multiple_of_historical_pool": 1.6,
+        "first_time_buyers_to_screen_at_observed_rate": 5645
+      },
+      {
+        "lift_pp": 12.0,
+        "customers_per_arm": 272,
+        "total_returners_needed": 544,
+        "available_returners_total": 490,
+        "available_returners_per_arm": 245,
+        "fits_historical_pool": false,
+        "multiple_of_historical_pool": 1.1,
+        "first_time_buyers_to_screen_at_observed_rate": 3927
+      },
+      {
+        "lift_pp": 15.0,
+        "customers_per_arm": 174,
+        "total_returners_needed": 348,
+        "available_returners_total": 490,
+        "available_returners_per_arm": 245,
+        "fits_historical_pool": true,
+        "multiple_of_historical_pool": 0.7,
+        "first_time_buyers_to_screen_at_observed_rate": 2512
+      }
+    ],
+    "illustrative_median_repeat_order_value": 274.56,
+    "illustrative_economics": [
+      {
+        "net_cost_per_treated_return": 2.0,
+        "break_even_lift_pct_margin_20": 3.6,
+        "break_even_lift_pct_margin_30": 2.4,
+        "break_even_lift_pct_margin_40": 1.8
+      },
+      {
+        "net_cost_per_treated_return": 5.0,
+        "break_even_lift_pct_margin_20": 9.1,
+        "break_even_lift_pct_margin_30": 6.1,
+        "break_even_lift_pct_margin_40": 4.6
+      },
+      {
+        "net_cost_per_treated_return": 10.0,
+        "break_even_lift_pct_margin_20": 18.2,
+        "break_even_lift_pct_margin_30": 12.1,
+        "break_even_lift_pct_margin_40": 9.1
+      },
+      {
+        "net_cost_per_treated_return": 20.0,
+        "break_even_lift_pct_margin_20": 36.4,
+        "break_even_lift_pct_margin_30": 24.3,
+        "break_even_lift_pct_margin_40": 18.2
+      }
+    ],
+    "illustrative_economics_note": "Hypothetical margins, not measured. Uses median positive invoice value on days after the first purchase. Net cost includes incentive and added process cost minus handling savings per treated return; fixed setup costs excluded."
+  },
+  "repeat_order_value_context": {
+    "positive_post_first_day_invoices": 11073,
+    "mean": 411.6,
+    "median": 274.6,
+    "p90": 697.1,
+    "note": "Price units in the workbook; margin, handling cost and incentive cost are not in the data."
+  },
+  "notes": [
+    "Return/cancellation lines are cancellation invoices (Invoice starts with C) or negative Quantity rows, exact-deduplicated, with a usable Customer ID and date, linked to eligible customers.",
+    "All non-cancellation negative-quantity rows in this workbook lack a Customer ID, so identifiable returns are effectively C-invoice lines; adjustment-only lines (M, POST, D, CRUK, carriage codes, etc.) are excluded from the primary count by the product-code rule.",
+    "A return is counted from day 1 (the day after the first observed qualifying purchase) through day 90; day-0 and adjustment-inclusive variants are reported as sensitivity checks.",
+    "Return before second purchase means the first return day is strictly before the next distinct positive purchase day, or no next positive purchase was observed within 90 days.",
+    "The pilot power calculation uses the observed 90-day repeat rate among return-before-second customers as an illustrative control baseline; a real pilot should use its own control baseline and allow for clustering.",
+    "Economics tables are explicitly hypothetical and are not estimates of R2 or any vendor's results."
+  ]
+}

@@ -16,6 +16,12 @@ A time-ordered benchmark tested whether first-day basket information can rank cu
 
 [Read the prediction note](RETURN_PREDICTION.md) - [Summary JSON](results/return_prediction_summary.json) - [Spend quintiles](results/spend_quintiles.csv) - [Test risk deciles](results/return_risk_deciles.csv)
 
+## Follow-up: what happens at the return moment?
+
+Cancellation invoices and negative quantities, excluded from the main report, support a second question: is a first-time buyer's return a moment to act on? Among the 3,537 eligible buyers, **780 (22.1%)** had a return/cancellation record 1–90 days after their first purchase, and **490 (13.9%)** returned before buying again (median **8 days**). **43.5%** of those 490 still repeated within 90 days, versus **38.4%** of other buyers (+5.1 pp, descriptive association). A pilot randomising at that moment would need about **3,118 returners** to detect a 5 pp lift, against a historical pool of 490.
+
+[Read the return-moment note](RETURN_MOMENT_PILOT.md) - [Summary JSON](results/return_moment_summary.json) - [Pilot power](results/return_moment_pilot_power.csv) - [Illustrative economics](results/return_moment_illustrative_economics.csv)
+
 ## Reproduce the analysis
 
 Download the original Excel workbook from [UCI Online Retail II](https://doi.org/10.24432/C5CG6D). The workbook is not stored in this repository.
@@ -29,6 +35,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python analysis/repeat_purchase.py path/to/online_retail_II.xlsx
 python analysis/return_prediction.py path/to/online_retail_II.xlsx
+python analysis/return_moment.py path/to/online_retail_II.xlsx
 ```
 
 The scripts write aggregate tables to `results/` and charts to `figures/`. No customer-level data is exported by the analysis scripts.

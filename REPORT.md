@@ -55,6 +55,8 @@ Track 90-day repeat buying as the main measure and use 30 days as an early signa
 
 **Follow-up:** [Can a first purchase predict who comes back?](RETURN_PREDICTION.md) adds a time-ordered prediction benchmark. First-day information gave a small lift over the base rate, not a reliable individual prediction.
 
+**Follow-up 2:** [After a return: how often is there a second chance?](RETURN_MOMENT_PILOT.md) examines return/cancellation records after a first purchase and what a controlled pilot at the return moment would need. A return before the next purchase was not a strong churn signal here (43.5% still repeated vs 38.4% of others), and detecting a 5 pp pilot lift would need about 3,118 returners, roughly 6.4× the historical pool. That note is exploratory and does not validate any incentive or vendor.
+
 ## Reproduce it
 
 - [Original data audit](notebooks/01_data_quality_audit.ipynb) and [repeat-purchase notebook](notebooks/02_repeat_purchase.ipynb)

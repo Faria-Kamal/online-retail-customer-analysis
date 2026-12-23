@@ -1,0 +1,6 @@
+lift_pp,customers_per_arm,total_returners_needed,available_returners_total,available_returners_per_arm,fits_historical_pool,multiple_of_historical_pool,first_time_buyers_to_screen_at_observed_rate
+5.0,1559,3118,490,245,False,6.4,22507
+8.0,611,1222,490,245,False,2.5,8821
+10.0,391,782,490,245,False,1.6,5645
+12.0,272,544,490,245,False,1.1,3927
+15.0,174,348,490,245,True,0.7,2512
